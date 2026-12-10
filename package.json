@@ -3,16 +3,16 @@
   "displayName": "MergeLane – 3-Way Merge Conflict Resolver",
   "description": "3-way git merge conflict resolver: conflict list, side-by-side Yours | Result | Theirs view with >> << buttons, bulk apply and magic resolve.",
   "version": "1.0.0",
-  "publisher": "dilip",
+  "publisher": "usemyapp",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/dilipsuthar264/mergelane.git"
+    "url": "https://github.com/usemyapp-in/mergelane.git"
   },
   "bugs": {
-    "url": "https://github.com/dilipsuthar264/mergelane/issues"
+    "url": "https://github.com/usemyapp-in/mergelane/issues"
   },
-  "homepage": "https://github.com/dilipsuthar264/mergelane#readme",
+  "homepage": "https://github.com/usemyapp-in/mergelane#readme",
   "engines": {
     "vscode": "^1.75.0"
   },

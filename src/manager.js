@@ -14,7 +14,7 @@ class RepoManager {
     this.notifiedFor = new Set();
 
     this.status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 100);
-    this.status.command = 'mergeStudio.showConflicts';
+    this.status.command = 'mergeLane.showConflicts';
     context.subscriptions.push(this.status);
 
     context.subscriptions.push(
@@ -80,18 +80,18 @@ class RepoManager {
     const total = this.total();
     const files = [];
     for (const e of this.repos.values()) for (const c of e.conflicts) files.push(vscode.Uri.file(path.join(e.repo.root, c.path)).fsPath);
-    vscode.commands.executeCommand('setContext', 'mergeStudio.hasConflicts', total > 0);
-    vscode.commands.executeCommand('setContext', 'mergeStudio.conflictedFiles', files);
+    vscode.commands.executeCommand('setContext', 'mergeLane.hasConflicts', total > 0);
+    vscode.commands.executeCommand('setContext', 'mergeLane.conflictedFiles', files);
 
     const anyOp = [...this.repos.values()].some((e) => e.repo.operation());
     if (total > 0) {
       this.status.text = `$(git-merge) ${total} Conflict${total === 1 ? '' : 's'}`;
-      this.status.tooltip = 'Merge Studio: resolve conflicts';
+      this.status.tooltip = 'MergeLane: resolve conflicts';
       this.status.backgroundColor = new vscode.ThemeColor('statusBarItem.warningBackground');
       this.status.show();
     } else if (anyOp) {
       this.status.text = '$(check) Conflicts resolved';
-      this.status.tooltip = 'Merge Studio: all conflicts resolved – click to finish';
+      this.status.tooltip = 'MergeLane: all conflicts resolved – click to finish';
       this.status.backgroundColor = undefined;
       this.status.show();
     } else {
@@ -99,7 +99,7 @@ class RepoManager {
     }
 
     // one notification per merge (keyed by repo + MERGE_HEAD-ish state)
-    const cfg = vscode.workspace.getConfiguration('mergeStudio');
+    const cfg = vscode.workspace.getConfiguration('mergeLane');
     for (const e of this.repos.values()) {
       const key = e.repo.root + ':' + (e.repo.readGitFile('MERGE_HEAD') || e.repo.readGitFile('REBASE_HEAD') ||
         e.repo.readGitFile('CHERRY_PICK_HEAD') || e.repo.readGitFile('ORIG_HEAD'));
@@ -112,7 +112,7 @@ class RepoManager {
               `Merge conflicts in ${n} file${n === 1 ? '' : 's'} (${path.basename(e.repo.root)}).`,
               'Resolve Conflicts…'
             )
-            .then((pick) => { if (pick) vscode.commands.executeCommand('mergeStudio.showConflicts', e.repo.root); });
+            .then((pick) => { if (pick) vscode.commands.executeCommand('mergeLane.showConflicts', e.repo.root); });
         }
       }
     }

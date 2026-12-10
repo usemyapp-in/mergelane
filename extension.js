@@ -35,7 +35,7 @@ async function activate(context) {
     await manager.refresh();
     const entry = await manager.pickRepo(root);
     if (!entry) {
-      vscode.window.showInformationMessage('Merge Studio: no git repository found in this workspace.');
+      vscode.window.showInformationMessage('MergeLane: no git repository found in this workspace.');
       return;
     }
     ConflictsPanel.show(ctx, entry);
@@ -65,16 +65,16 @@ async function activate(context) {
   };
 
   context.subscriptions.push(
-    vscode.commands.registerCommand('mergeStudio.showConflicts', showConflicts),
-    vscode.commands.registerCommand('mergeStudio.openMerge', openMerge),
-    vscode.commands.registerCommand('mergeStudio.acceptYours', accept('ours')),
-    vscode.commands.registerCommand('mergeStudio.acceptTheirs', accept('theirs')),
-    vscode.commands.registerCommand('mergeStudio.refresh', () => manager.refresh()),
-    vscode.commands.registerCommand('mergeStudio.finish', async () => {
+    vscode.commands.registerCommand('mergeLane.showConflicts', showConflicts),
+    vscode.commands.registerCommand('mergeLane.openMerge', openMerge),
+    vscode.commands.registerCommand('mergeLane.acceptYours', accept('ours')),
+    vscode.commands.registerCommand('mergeLane.acceptTheirs', accept('theirs')),
+    vscode.commands.registerCommand('mergeLane.refresh', () => manager.refresh()),
+    vscode.commands.registerCommand('mergeLane.finish', async () => {
       const e = await manager.pickRepo();
       if (e) await ctx.resolver.finish(e);
     }),
-    vscode.commands.registerCommand('mergeStudio.abort', async () => {
+    vscode.commands.registerCommand('mergeLane.abort', async () => {
       const e = await manager.pickRepo();
       if (e) await ctx.resolver.abort(e);
     })

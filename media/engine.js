@@ -1,5 +1,5 @@
 /*
- * Merge Studio – 3-way merge engine.
+ * MergeLane – 3-way merge engine.
  * Pure JS, no dependencies. Works in the webview (window.MergeEngine) and in Node (require).
  */
 (function (root, factory) {

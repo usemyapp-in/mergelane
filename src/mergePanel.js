@@ -25,7 +25,7 @@ class MergePanel {
     this.dirty = false;
     this.closing = false;
     this.panel = vscode.window.createWebviewPanel(
-      'mergeStudio.merge',
+      'mergeLane.merge',
       `Merge: ${path.basename(conflict.path)}`,
       vscode.ViewColumn.Active,
       { enableScripts: true, enableFindWidget: true, retainContextWhenHidden: true, localResourceRoots: [vscode.Uri.joinPath(ctx.extUri, 'media')] }
@@ -44,7 +44,7 @@ class MergePanel {
     this.bom = texts.bom;
     this.warnIfEdited(texts);
     const L = this.entry.labels || (await repo.labels());
-    const cfg = vscode.workspace.getConfiguration('mergeStudio');
+    const cfg = vscode.workspace.getConfiguration('mergeLane');
     const editorCfg = vscode.workspace.getConfiguration('editor');
     this.panel.webview.postMessage({
       type: 'init',

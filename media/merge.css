@@ -1,7 +1,7 @@
 :root {
   --lh: 24px;
   --tab: 4;
-  --ms-fs: 14px;
+  --ml-fs: 14px;
   --gut-l: 150px;   /* BTNW + NUMW + RIBW + NUMW */
   --gut-r: 116px;   /* RIBW + NUMW + BTNW */
   /* Android Studio (IntelliJ Light) merge colours */
@@ -27,7 +27,7 @@ body.vscode-dark, body.vscode-high-contrast:not(.vscode-high-contrast-light) {
 }
 .code-font, .ln, textarea#ta, .num {
   font-family: var(--vscode-editor-font-family, Menlo, Consolas, monospace);
-  font-size: var(--ms-fs, 14px);
+  font-size: var(--ml-fs, 14px);
   font-weight: normal;
   font-variant-ligatures: none;
 }
@@ -36,27 +36,27 @@ body.vscode-dark, body.vscode-high-contrast:not(.vscode-high-contrast-light) {
 /* toolbar */
 .toolbar {
   display: flex; align-items: center; gap: 4px; padding: 5px 8px;
-  border-bottom: 1px solid var(--ms-border); white-space: nowrap; overflow: hidden;
+  border-bottom: 1px solid var(--ml-border); white-space: nowrap; overflow: hidden;
 }
-.toolbar .sep { width: 1px; align-self: stretch; background: var(--ms-border); margin: 2px 6px; }
+.toolbar .sep { width: 1px; align-self: stretch; background: var(--ml-border); margin: 2px 6px; }
 .toolbar .grow, .head .grow, .footer .grow { flex: 1; }
-.tb-label { color: var(--ms-dim); margin: 0 2px 0 2px; }
+.tb-label { color: var(--ml-dim); margin: 0 2px 0 2px; }
 button.tb {
-  background: transparent; color: var(--ms-fg); padding: 0; min-height: 24px; width: 26px; height: 24px;
+  background: transparent; color: var(--ml-fg); padding: 0; min-height: 24px; width: 26px; height: 24px;
   border-radius: 4px; display: inline-flex; align-items: center; justify-content: center;
 }
 button.tb svg { width: 16px; height: 16px; fill: currentColor; }
 button.tb:disabled { opacity: .35; }
 .toolbar select { height: 24px; }
 button.tb:hover:not(:disabled) { background: var(--vscode-toolbar-hoverBackground, rgba(128,128,128,.2)); }
-.status { color: var(--ms-fg); padding-right: 4px; }
+.status { color: var(--ml-fg); padding-right: 4px; }
 .status .ok, .banner .ok { color: var(--vscode-testing-iconPassed, #3fb950); font-weight: bold; }
 .status .note { color: var(--vscode-notificationsInfoIcon-foreground, #3794ff); }
 
 /* headers */
 .heads {
   display: grid; grid-template-columns: 1fr var(--gut-l) 1fr var(--gut-r) 1fr;
-  border-bottom: 1px solid var(--ms-border); font-size: .95em;
+  border-bottom: 1px solid var(--ml-border); font-size: .95em;
   background: var(--vscode-editorGroupHeader-tabsBackground, transparent);
 }
 .head { display: flex; align-items: center; gap: 6px; padding: 4px 8px; position: relative; min-width: 0; flex-wrap: wrap; }
@@ -68,8 +68,8 @@ button.tb:hover:not(:disabled) { background: var(--vscode-toolbar-hoverBackgroun
 .head a:hover { text-decoration: underline; }
 .head .path { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60%; }
 .head .lock { font-size: .8em; opacity: .7; }
-.head .det { flex-basis: 100%; color: var(--ms-dim); font-size: .92em; padding-top: 2px; }
-.pill { font-size: .78em; border: 1px solid var(--ms-border); border-radius: 8px; padding: 0 6px; color: var(--ms-dim); }
+.head .det { flex-basis: 100%; color: var(--ml-dim); font-size: .92em; padding-top: 2px; }
+.pill { font-size: .78em; border: 1px solid var(--ml-border); border-radius: 8px; padding: 0 6px; color: var(--ml-dim); }
 
 /* main grid */
 .main {
@@ -175,12 +175,12 @@ button.tb.toggle.on { background: var(--vscode-inputOption-activeBackground, rgb
 .banner {
   position: absolute; bottom: 14px; left: calc(33% + 60px); z-index: 5; display: flex; gap: 10px; align-items: flex-start;
   background: var(--vscode-editorWidget-background, var(--vscode-editor-background));
-  border: 1px solid var(--vscode-editorWidget-border, var(--ms-border)); border-radius: 6px;
+  border: 1px solid var(--vscode-editorWidget-border, var(--ml-border)); border-radius: 6px;
   padding: 10px 12px; box-shadow: 0 4px 16px rgba(0,0,0,.25);
 }
 .banner a { color: var(--vscode-textLink-foreground); }
-.banner .x { background: transparent; padding: 0 4px; min-height: 0; color: var(--ms-dim); }
+.banner .x { background: transparent; padding: 0 4px; min-height: 0; color: var(--ml-dim); }
 
 /* footer */
-.footer { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-top: 1px solid var(--ms-border); }
+.footer { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-top: 1px solid var(--ml-border); }
 .footer .hint { font-size: .85em; margin-right: 8px; }

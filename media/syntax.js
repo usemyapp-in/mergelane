@@ -1,5 +1,5 @@
 /*
- * Merge Studio – tiny line-based syntax highlighter (IntelliJ-like colours).
+ * MergeLane – tiny line-based syntax highlighter (IntelliJ-like colours).
  * highlight(lines, lang) -> array (per line) of [start, end, cls] tokens.
  */
 (function (root, factory) {

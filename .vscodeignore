@@ -3,3 +3,6 @@ test/**
 .DS_Store
 .gitignore
 .gitattributes
+CONTRIBUTING.md
+demo/**
+images/**

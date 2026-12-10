@@ -1,6 +1,6 @@
 'use strict';
 /*
- * Git access for Merge Studio. Uses the git CLI only (no VS Code API), so it
+ * Git access for MergeLane. Uses the git CLI only (no VS Code API), so it
  * can be unit-tested with plain Node.
  */
 const cp = require('child_process');

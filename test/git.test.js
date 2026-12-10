@@ -11,7 +11,7 @@ const posix = (p) => p.split(path.sep).join('/');
 const script = posix(path.join(__dirname, 'make-conflicts.sh'));
 
 (async () => {
-  const dir = posix(path.join(fs.realpathSync.native(os.tmpdir()), 'ms-test-' + Date.now()));
+  const dir = posix(path.join(fs.realpathSync.native(os.tmpdir()), 'ml-test-' + Date.now()));
   cp.execSync(`bash "${script}" "${dir}"`, { stdio: 'pipe' });
   const repo = await GitRepo.open(path.join(dir, 'src'));
   assert.strictEqual(repo.root, dir);
@@ -68,14 +68,14 @@ const script = posix(path.join(__dirname, 'make-conflicts.sh'));
 // regression: exec bit from the other side, and stash-pop labels
 (async () => {
   const sh = (c, cwd) => cp.execSync(c, { cwd, stdio: 'pipe', shell: 'bash' }).toString();
-  const d = path.join(os.tmpdir(), 'ms-mode-' + Date.now());
+  const d = path.join(os.tmpdir(), 'ml-mode-' + Date.now());
   fs.mkdirSync(d);
   sh(`git init -q -b main && git config user.email a@b && git config user.name a && printf 'a\\nb\\nc\\n' > f.sh && git add . && git commit -qm base && git checkout -qb feat && printf 'a\\nB\\nc\\n' > f.sh && chmod +x f.sh && git add f.sh && git update-index --chmod=+x f.sh && git commit -qm feat && git checkout -q main && printf 'A\\nb\\nc\\n' > f.sh && git commit -qam main; git merge feat >/dev/null 2>&1 || true`, d);
   const r = await GitRepo.open(d);
   await r.saveResult('f.sh', 'A\nB\nc\n', false);
   assert(/^100755/.test(sh('git ls-files -s f.sh', d)), 'exec bit from theirs kept');
 
-  const s = path.join(os.tmpdir(), 'ms-stash-' + Date.now());
+  const s = path.join(os.tmpdir(), 'ml-stash-' + Date.now());
   fs.mkdirSync(s);
   sh(`git init -q -b main && git config user.email a@b && git config user.name a && echo 1 > x && git add . && git commit -qm b && echo 2 > x && git stash -q && echo 3 > x && git commit -qam c && (git stash pop >/dev/null 2>&1 || true)`, s);
   const rs = await GitRepo.open(s);

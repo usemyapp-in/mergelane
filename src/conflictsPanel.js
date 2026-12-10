@@ -21,7 +21,7 @@ class ConflictsPanel {
     this.ctx = ctx; // {extUri, manager, resolver}
     this.entry = entry;
     this.panel = vscode.window.createWebviewPanel(
-      'mergeStudio.conflicts',
+      'mergeLane.conflicts',
       `Conflicts – ${path.basename(entry.repo.root)}`,
       vscode.ViewColumn.Active,
       { enableScripts: true, retainContextWhenHidden: true, localResourceRoots: [vscode.Uri.joinPath(ctx.extUri, 'media')] }

@@ -1,4 +1,4 @@
-/* Merge Studio – 3-pane merge window (Yours | Result | Theirs). */
+/* MergeLane – 3-pane merge window (Yours | Result | Theirs). */
 (function () {
   'use strict';
   const vscode = typeof acquireVsCodeApi === 'function' ? acquireVsCodeApi() : { postMessage() {}, setState() {}, getState() {} };
@@ -638,7 +638,7 @@
     TAB = msg.settings.tabSize || 4;
     buildDom();
     const fsz = msg.settings.fontSize || Math.max(13, (msg.settings.editorFontSize || 13) + 1);
-    document.documentElement.style.setProperty('--ms-fs', fsz + 'px');
+    document.documentElement.style.setProperty('--ml-fs', fsz + 'px');
     measure();
     model = E.createModel({ base: msg.base, left: msg.left, right: msg.right }, { wsMode: msg.settings.wsMode });
     lang = S ? S.langFor(msg.path) : 'text';
@@ -679,6 +679,6 @@
     const m = ev.data;
     if (m.type === 'init') init(m);
   });
-  window.__mergeStudio = { get model() { return model; } }; // for tests
+  window.__mergeLane = { get model() { return model; } }; // for tests
   vscode.postMessage({ type: 'ready' });
 })();

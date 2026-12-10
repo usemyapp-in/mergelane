@@ -1,0 +1,3 @@
+# LF everywhere: CRLF would break test/make-conflicts.sh
+* text=auto eol=lf
+*.png binary

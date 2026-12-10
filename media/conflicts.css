@@ -1,0 +1,40 @@
+#app { display: flex; flex-direction: column; height: 100vh; padding: 16px 18px 14px; gap: 10px; }
+.title { font-size: 1.05em; }
+.title b { font-weight: 600; }
+.main { flex: 1; display: flex; gap: 16px; min-height: 0; }
+.table-wrap {
+  flex: 1; min-width: 0; border: 1px solid var(--ms-border); border-radius: 4px;
+  overflow: auto; outline: none;
+}
+.table-wrap:focus-within { border-color: var(--vscode-focusBorder); }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+thead th {
+  position: sticky; top: 0; z-index: 1; background: var(--vscode-sideBar-background, var(--ms-bg));
+  text-align: left; font-weight: normal; padding: 5px 8px; border-bottom: 1px solid var(--ms-border);
+  border-right: 1px solid var(--ms-border); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+thead th:last-child { border-right: none; }
+th.col-status, td.col-status { width: 22%; }
+tbody tr { cursor: default; }
+tbody tr:hover td { background: var(--ms-hover); }
+tbody tr.sel td { background: var(--ms-sel); color: var(--ms-sel-fg); }
+tbody tr.sel td .dir { color: inherit; opacity: .75; }
+td { padding: 3px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+td .name { color: var(--vscode-gitDecoration-conflictingResourceForeground, #e05555); }
+tbody tr.sel td .name { color: inherit; }
+td .dir { color: var(--ms-dim); margin-left: 6px; }
+td .ico { display: inline-block; width: 18px; text-align: center; margin-right: 4px; font-size: .85em; opacity: .85; }
+td .tag { font-size: .8em; border: 1px solid var(--ms-border); border-radius: 3px; padding: 0 4px; margin-left: 6px; color: var(--ms-dim); }
+tr.group td { font-weight: 600; color: var(--ms-dim); padding-top: 6px; }
+.status-Deleted { color: var(--vscode-gitDecoration-deletedResourceForeground, #c74e39); }
+.status-Added { color: var(--vscode-gitDecoration-addedResourceForeground, #81b88b); }
+.status-Absent { color: var(--ms-dim); }
+tbody tr.sel td [class^="status-"] { color: inherit; }
+.side { display: flex; flex-direction: column; gap: 10px; width: 150px; }
+.side button { width: 100%; }
+.footer { display: flex; align-items: center; gap: 10px; }
+.footer .spacer { flex: 1; }
+.empty { padding: 30px; text-align: center; }
+.empty .big { font-size: 1.2em; margin-bottom: 6px; }
+.empty .check { color: var(--vscode-testing-iconPassed, #73c991); font-size: 1.6em; }
+label { display: flex; align-items: center; gap: 6px; user-select: none; }

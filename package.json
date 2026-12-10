@@ -1,0 +1,161 @@
+{
+  "name": "merge-studio",
+  "displayName": "Merge Studio – Android Studio style 3-way merge",
+  "description": "JetBrains / Android Studio style merge conflict resolver for VS Code: Conflicts list, side-by-side Yours | Result | Theirs view with >> << buttons, bulk apply and magic resolve.",
+  "version": "1.3.0",
+  "publisher": "dilip",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "merge",
+    "conflict",
+    "3-way",
+    "android studio",
+    "jetbrains"
+  ],
+  "icon": "media/icon.png",
+  "main": "./extension.js",
+  "activationEvents": [
+    "workspaceContains:.git",
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "mergeStudio.showConflicts",
+        "title": "Resolve Conflicts…",
+        "category": "Merge Studio",
+        "icon": "$(git-merge)"
+      },
+      {
+        "command": "mergeStudio.openMerge",
+        "title": "Merge… (Android Studio view)",
+        "category": "Merge Studio",
+        "icon": "$(git-merge)"
+      },
+      {
+        "command": "mergeStudio.acceptYours",
+        "title": "Accept Yours",
+        "category": "Merge Studio"
+      },
+      {
+        "command": "mergeStudio.acceptTheirs",
+        "title": "Accept Theirs",
+        "category": "Merge Studio"
+      },
+      {
+        "command": "mergeStudio.refresh",
+        "title": "Refresh Conflicts",
+        "category": "Merge Studio"
+      },
+      {
+        "command": "mergeStudio.finish",
+        "title": "Commit / Continue After Resolving",
+        "category": "Merge Studio"
+      },
+      {
+        "command": "mergeStudio.abort",
+        "title": "Abort Merge / Rebase",
+        "category": "Merge Studio"
+      }
+    ],
+    "menus": {
+      "scm/title": [
+        {
+          "command": "mergeStudio.showConflicts",
+          "when": "scmProvider == git && mergeStudio.hasConflicts",
+          "group": "navigation"
+        }
+      ],
+      "scm/resourceState/context": [
+        {
+          "command": "mergeStudio.openMerge",
+          "when": "scmProvider == git && scmResourceGroup == merge",
+          "group": "inline"
+        },
+        {
+          "command": "mergeStudio.openMerge",
+          "when": "scmProvider == git && scmResourceGroup == merge",
+          "group": "1_mergestudio@1"
+        },
+        {
+          "command": "mergeStudio.acceptYours",
+          "when": "scmProvider == git && scmResourceGroup == merge",
+          "group": "1_mergestudio@2"
+        },
+        {
+          "command": "mergeStudio.acceptTheirs",
+          "when": "scmProvider == git && scmResourceGroup == merge",
+          "group": "1_mergestudio@3"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "mergeStudio.openMerge",
+          "when": "resourcePath in mergeStudio.conflictedFiles",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "mergeStudio.openMerge",
+          "when": "resourcePath in mergeStudio.conflictedFiles",
+          "group": "7_mergestudio"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "mergeStudio.acceptYours",
+          "when": "resourcePath in mergeStudio.conflictedFiles"
+        },
+        {
+          "command": "mergeStudio.acceptTheirs",
+          "when": "resourcePath in mergeStudio.conflictedFiles"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Merge Studio",
+      "properties": {
+        "mergeStudio.notifyOnConflicts": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a notification when a merge, rebase or pull leaves conflicts."
+        },
+        "mergeStudio.autoApplyNonConflicting": {
+          "type": "boolean",
+          "default": false,
+          "description": "Apply all non-conflicting changes automatically when the merge window opens."
+        },
+        "mergeStudio.ignoreWhitespace": {
+          "type": "string",
+          "enum": ["none", "trim", "all"],
+          "enumDescriptions": ["Do not ignore", "Trim whitespace at line start/end", "Ignore all whitespace"],
+          "default": "none",
+          "description": "Default whitespace handling in the merge window."
+        },
+        "mergeStudio.fontSize": {
+          "type": "number",
+          "default": 0,
+          "description": "Font size in the merge window. 0 = editor font size + 1 (like Android Studio)."
+        },
+        "mergeStudio.highlightWords": {
+          "type": "boolean",
+          "default": true,
+          "description": "Highlight changed words inside lines."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node test/engine.test.js && node test/git.test.js",
+    "package": "vsce package"
+  }
+}
